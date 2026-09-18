@@ -18,17 +18,15 @@ Each class is a **standalone service** — none of them depend on each other. Th
 
 Even though the classes are independent, they group naturally into four security pillars:
 
-┌─────────────────────────────────────────────┐
-│ Cyber Security Toolkit │
-├───────────────┬───────────────┬──────────────┤
-│ Integrity & │ Authentication │ Awareness │
-│ Hashing │ Strength │ │
-├───────────────┼───────────────┼──────────────┤
-│ FileIntegrity │ PasswordAnalyzer│ SecurityTips │
-│ Checker │ │ │
-│ │ PasswordGenerator│ │
-│ HashGenerator │ │ │
-└───────────────┴───────────────┴──────────────┘
+<p dir="ltr"><strong>Cyber Security Toolkit — grouped by security pillar:</strong></p>
+<div dir="ltr">
+Pillar | Classes
+-- | --
+Integrity & Hashing | FileIntegrityChecker, HashGenerator
+Authentication Strength | PasswordAnalyzer, PasswordGenerator
+Awareness | SecurityTips
+
+</div>
 
 
 - **Integrity & Hashing** (`FileIntegrityChecker`, `HashGenerator`) both rely on Java's `MessageDigest` API to turn data into a fixed-length fingerprint. `FileIntegrityChecker` applies this specifically to files; `HashGenerator` applies it generally to any text.
