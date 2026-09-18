@@ -1,47 +1,38 @@
-# Architecture
+All five tools live in a single, focused package: za.co.nandipha.cybersecurity.service
 
-## Package Structure
+FileIntegrityChecker.java
+HashGenerator.java
+PasswordAnalyzer.java
+PasswordGenerator.java
+SecurityTips.java
 
-All five tools live in a single, focused package:
+Each class is a standalone service — none of them depend on each other. This is deliberate: each tool does one job well (the Single Responsibility Principle), and any tool can be used, tested, or reused independently of the others.
 
-za.co.nandipha.cybersecurity.service
-├── FileIntegrityChecker.java
-├── HashGenerator.java
-├── PasswordAnalyzer.java
-├── PasswordGenerator.java
-└── SecurityTips.java
+How the Tools Relate
 
+Even though the classes are independent, they group naturally into three security pillars:
 
-Each class is a **standalone service** — none of them depend on each other. This is deliberate: each tool does one job well (the Single Responsibility Principle), and any tool can be used, tested, or reused independently of the others.
+Integrity & Hashing: FileIntegrityChecker, HashGenerator
+Authentication Strength: PasswordAnalyzer, PasswordGenerator
+Awareness: SecurityTips
 
-## How the Tools Relate
+Integrity & Hashing — FileIntegrityChecker and HashGenerator both rely on Java's MessageDigest API to turn data into a fixed-length fingerprint. FileIntegrityChecker applies this specifically to files; HashGenerator applies it generally to any text.
 
-Even though the classes are independent, they group naturally into four security pillars:
+Authentication Strength — PasswordAnalyzer and PasswordGenerator are a natural pair — one measures password strength, the other produces strong passwords. A generated password from PasswordGenerator should always score at or near the maximum on PasswordAnalyzer.
 
-That table didn't render either — it collapsed into a single paragraph instead of forming rows, likely because blank lines got lost when pasting (GitHub markdown tables need a blank line before them, and each row needs its own line).
+Awareness — SecurityTips stands alone as a knowledge/reference tool rather than a functional utility — it's the "human factor" pillar alongside the two technical ones.
 
-Let's use a plain bulleted list instead — much harder to break when pasting:
+Design Pattern
 
-— START COPYING BELOW THIS LINE —
+The toolkit doesn't use a complex architecture on purpose — for a portfolio/competition project, a flat, well-tested set of static/instance utility classes is the right level of complexity. It's easy to explain, easy to verify, and each class can be understood in isolation without tracing through layers of abstraction.
 
+FileIntegrityChecker uses static methods (no internal state needed between calls).
+HashGenerator, PasswordAnalyzer, PasswordGenerator, and SecurityTips are instance-based (or static, for SecurityTips), reflecting whether they hold reusable state (PasswordGenerator holds a SecureRandom instance for efficiency — creating a new one per call would be wasteful and slightly weaken randomness quality).
+How It Comes Together
 
-- **Integrity & Hashing** (`FileIntegrityChecker`, `HashGenerator`) both rely on Java's `MessageDigest` API to turn data into a fixed-length fingerprint. `FileIntegrityChecker` applies this specifically to files; `HashGenerator` applies it generally to any text.
-- **Authentication Strength** (`PasswordAnalyzer`, `PasswordGenerator`) are a natural pair — one *measures* password strength, the other *produces* strong passwords. A generated password from `PasswordGenerator` should always score at or near the maximum on `PasswordAnalyzer`.
-- **Awareness** (`SecurityTips`) stands alone as a knowledge/reference tool rather than a functional utility — it's the "human factor" pillar alongside the three technical ones.
+Main.java (in progress) acts as the single entry point that ties all five tools into one interactive CLI — the user picks a tool from a menu, and Main delegates to the relevant service class. This keeps Main itself thin: it's a coordinator, not where any actual logic lives.
 
-## Design Pattern
-
-The toolkit doesn't use a complex architecture on purpose — for a portfolio/competition project, a **flat, well-tested set of static/instance utility classes** is the right level of complexity. It's easy to explain, easy to verify, and each class can be understood in isolation without tracing through layers of abstraction.
-
-- `FileIntegrityChecker` uses static methods (no internal state needed between calls).
-- `HashGenerator`, `PasswordAnalyzer`, `PasswordGenerator`, and `SecurityTips` are instance-based (or static, for `SecurityTips`), reflecting whether they hold reusable state (`PasswordGenerator` holds a `SecureRandom` instance for efficiency — creating a new one per call would be wasteful and slightly weaken randomness quality).
-
-## How It Comes Together
-
-`Main.java` (in progress) acts as the single entry point that ties all five tools into one interactive CLI — the user picks a tool from a menu, and `Main` delegates to the relevant service class. This keeps `Main` itself thin: it's a coordinator, not where any actual logic lives.
-
-## Related Pages
-
-- **[Design Decisions](Design-Decisions)** — the *why* behind specific technical choices
-- **[Setup & Usage](Setup-and-Usage)** — how to build and run everything
-- **[Testing](Testing)** — how each class is verified
+Related Pages
+Design Decisions — the why behind specific technical choices
+Setup & Usage — how to build and run everything
+Testing — how each class is verified
