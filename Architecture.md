@@ -18,15 +18,11 @@ Each class is a **standalone service** — none of them depend on each other. Th
 
 Even though the classes are independent, they group naturally into four security pillars:
 
-<p dir="ltr"><strong>Cyber Security Toolkit — grouped by security pillar:</strong></p>
-<div dir="ltr">
-Pillar | Classes
--- | --
-Integrity & Hashing | FileIntegrityChecker, HashGenerator
-Authentication Strength | PasswordAnalyzer, PasswordGenerator
-Awareness | SecurityTips
+That table didn't render either — it collapsed into a single paragraph instead of forming rows, likely because blank lines got lost when pasting (GitHub markdown tables need a blank line before them, and each row needs its own line).
 
-</div>
+Let's use a plain bulleted list instead — much harder to break when pasting:
+
+— START COPYING BELOW THIS LINE —
 
 
 - **Integrity & Hashing** (`FileIntegrityChecker`, `HashGenerator`) both rely on Java's `MessageDigest` API to turn data into a fixed-length fingerprint. `FileIntegrityChecker` applies this specifically to files; `HashGenerator` applies it generally to any text.
